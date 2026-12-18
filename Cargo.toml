@@ -1,0 +1,35 @@
+[workspace]
+resolver = "2"
+members = ["crates/prism-core", "crates/prism-mcp"]
+
+[workspace.package]
+edition = "2024"
+rust-version = "1.88"
+license = "MIT"
+version = "0.1.0"
+
+[workspace.dependencies]
+rmcp = { version = "3.16.0", default-features = false, features = ["server", "macros", "transport-io"] }
+schemars = "1.2.3"
+tokio = { version = "1.54.2", default-features = false, features = ["macros", "rt-multi-thread", "io-std", "process", "time", "sync"] }
+tracing = "0.1.45"
+tracing-subscriber = { version = "0.3.24", default-features = false, features = ["fmt", "env-filter", "std"] }
+thiserror = "2.0.21"
+serde = { version = "1.0.230", features = ["derive"] }
+serde_json = "1.0.157"
+toml = "1.2.3"
+jiff = { version = "1.1.1", default-features = false, features = ["std"] }
+sysinfo = { version = "0.40.5", default-features = false, features = ["system"] }
+tempfile = "3.27.0"
+
+[workspace.lints.rust]
+unsafe_code = "forbid"
+unused_must_use = "deny"
+
+[workspace.lints.clippy]
+unwrap_used = "deny"
+let_underscore_must_use = "deny"
+let_underscore_future = "deny"
+await_holding_lock = "deny"
+todo = "deny"
+unimplemented = "deny"
